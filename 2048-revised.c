@@ -25,7 +25,7 @@ int main(void) {
     init_board();
     print_board();
 
-    while (1) {
+    while (1) { // 메인 UI
         if (is_end()) {
             printf("The end\n");
             break;
@@ -98,11 +98,11 @@ void init_board(void) {
             i = rand() % SIZE;
             j = rand() % SIZE;
         }
-        board[i][j] = (rand() % 2 + 1) * 2;
+        board[i][j] = (rand() % 2 + 1) * 2; // 2 또는 4 생성
     }
 }
 
-int is_full(void) {
+int is_full(void) { // 가득 찼을때
     for (int i = 0; i < SIZE; i++) {
         for (int j = 0; j < SIZE; j++) {
             if (board[i][j] == 0) {
@@ -113,7 +113,7 @@ int is_full(void) {
     return 1;
 }
 
-int is_end(void) {
+int is_end(void) { // 못 움직임
     for (int i = 0; i < SIZE; i++) {
         for (int j = 0; j < SIZE; j++) {
             if (board[i][j] == WIN_SCORE) {
@@ -124,7 +124,7 @@ int is_end(void) {
     return 0;
 }
 
-int can_move(void) {
+int can_move(void) { // 움직임 가능
     for (int i = 0; i < SIZE; i++) {
         for (int j = 0; j < SIZE; j++) {
             if (board[i][j] == 0) {
@@ -172,7 +172,7 @@ int use_item(void) {
     return 1;
 }
 
-int move(char dir) {
+int move(char dir) { // 예비 보드판
     int moved = 0;
     int prev_board[SIZE][SIZE];
 
@@ -284,7 +284,7 @@ int move(char dir) {
         board[i][j] = (rand() % 2 + 1) * 2;
         return 1;
     }
-    else {
+    else { // 예비 보드판 변경
         for (int i = 0; i < SIZE; i++) {
             for (int j = 0; j < SIZE; j++) {
                 board[i][j] = prev_board[i][j];
